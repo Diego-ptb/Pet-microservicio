@@ -63,4 +63,10 @@ public class PetController {
         petService.deletePet(id, ownerId);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PetResponse> getPetById(@PathVariable UUID id) {
+        PetResponse pet = petService.getPetById(id);
+        return ResponseEntity.ok(pet);
+    }
 }

@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +24,7 @@ public class PetService {
     @Autowired
     private PetRepository petRepository;
 
+    @Transactional
     public Pet createPet(CreatePetRequest request, UUID ownerId) {
         Pet pet = new Pet();
         pet.setName(request.getName());
@@ -35,9 +37,14 @@ public class PetService {
         pet.setLatitude(request.getLatitude());
         pet.setLongitude(request.getLongitude());
 
-        Pet savedPet = petRepository.save(pet);
-        logger.info("Pet created: {}", savedPet.getId());
-        return savedPet;
+        try {
+            Pet savedPet = petRepository.save(pet);
+            logger.info("Pet created: {}", savedPet.getId());
+            return savedPet;
+        } catch (Exception ex) {
+            logger.error("Error saving pet", ex);
+            throw ex;
+        }
     }
 
     public List<PetResponse> getPetsByOwner(UUID ownerId) {
@@ -105,5 +112,24 @@ public class PetService {
         }
         petRepository.delete(optionalPet.get());
         logger.info("Pet deleted: {}", petId);
+    }
+
+    public PetResponse getPetById(UUID id) {
+        Pet pet = petRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Pet not found"));
+        if (!pet.isLost()) {
+            throw new RuntimeException("Pet not found or not lost");
+        }
+        return new PetResponse(
+                pet.getId(),
+                pet.getName(),
+                pet.getType(),
+                pet.getAge(),
+                pet.getDescription(),
+                pet.getOwnerId(),
+                pet.getImageUrl(),
+                pet.isLost(),
+                pet.getLatitude(),
+                pet.getLongitude());
     }
 }

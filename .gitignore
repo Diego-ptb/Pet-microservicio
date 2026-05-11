@@ -76,3 +76,5 @@ logs/
 target/
 
 .env
+
+.claude
