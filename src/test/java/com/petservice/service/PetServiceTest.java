@@ -48,8 +48,6 @@ class PetServiceTest {
         pet.setDescription("A friendly dog");
         pet.setOwnerId(ownerId);
         pet.setLost(true);
-        pet.setLatitude(10.0);
-        pet.setLongitude(20.0);
     }
 
     @Test

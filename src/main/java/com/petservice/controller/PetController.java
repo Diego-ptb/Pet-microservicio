@@ -42,6 +42,12 @@ public class PetController {
         return ResponseEntity.ok(pets);
     }
 
+    @GetMapping("/adoptable")
+    public ResponseEntity<List<PetResponse>> getAdoptablePets() {
+        List<PetResponse> pets = petService.getAdoptablePets();
+        return ResponseEntity.ok(pets);
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<Pet> updatePet(@PathVariable UUID id, @Valid @RequestBody UpdatePetRequest request,
             Authentication authentication) {

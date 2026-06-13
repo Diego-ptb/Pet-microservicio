@@ -1,8 +1,6 @@
 package com.petservice.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -30,18 +28,14 @@ public class Pet {
 
     private String imageUrl;
 
-    @Column(nullable = true)
-    @Min(value = -90)
-    @Max(value = 90)
-    private Double latitude;
-
-    @Column(nullable = true)
-    @Min(value = -180)
-    @Max(value = 180)
-    private Double longitude;
+    private String breed;
 
     @Column(nullable = false)
     private boolean lost;
+
+    private Double latitude;
+
+    private Double longitude;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
@@ -107,20 +101,12 @@ public class Pet {
         this.imageUrl = imageUrl;
     }
 
-    public Double getLatitude() {
-        return latitude;
+    public String getBreed() {
+        return breed;
     }
 
-    public void setLatitude(Double latitude) {
-        this.latitude = latitude;
-    }
-
-    public Double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(Double longitude) {
-        this.longitude = longitude;
+    public void setBreed(String breed) {
+        this.breed = breed;
     }
 
     public boolean isLost() {
@@ -147,11 +133,26 @@ public class Pet {
         this.updatedAt = updatedAt;
     }
 
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
-        lost = true;
     }
 
     @PreUpdate

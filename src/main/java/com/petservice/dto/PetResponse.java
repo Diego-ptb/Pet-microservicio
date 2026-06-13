@@ -12,13 +12,14 @@ public class PetResponse {
     private String description;
     private UUID ownerId;
     private String imageUrl;
+    private String breed;
     private boolean lost;
     private Double latitude;
     private Double longitude;
 
     // Constructor
     public PetResponse(UUID id, String name, PetType type, Integer age, String description, UUID ownerId,
-            String imageUrl, boolean lost, Double latitude, Double longitude) {
+            String imageUrl, String breed, boolean lost, Double latitude, Double longitude) {
         this.id = id;
         this.name = name;
         this.type = type;
@@ -26,6 +27,7 @@ public class PetResponse {
         this.description = description;
         this.ownerId = ownerId;
         this.imageUrl = imageUrl;
+        this.breed = breed;
         this.lost = lost;
         this.latitude = latitude;
         this.longitude = longitude;
@@ -89,6 +91,14 @@ public class PetResponse {
         this.imageUrl = imageUrl;
     }
 
+    public String getBreed() {
+        return breed;
+    }
+
+    public void setBreed(String breed) {
+        this.breed = breed;
+    }
+
     public boolean isLost() {
         return lost;
     }
@@ -112,4 +122,5 @@ public class PetResponse {
     public void setLongitude(Double longitude) {
         this.longitude = longitude;
     }
+
 }

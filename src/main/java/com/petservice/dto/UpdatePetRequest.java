@@ -1,8 +1,6 @@
 package com.petservice.dto;
 
 import com.petservice.entity.PetType;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
 
 public class UpdatePetRequest {
@@ -19,14 +17,12 @@ public class UpdatePetRequest {
 
     private String imageUrl;
 
+    private String breed;
+
     private Boolean lost;
 
-    @Min(value = -90)
-    @Max(value = 90)
     private Double latitude;
 
-    @Min(value = -180)
-    @Max(value = 180)
     private Double longitude;
 
     // Getters and Setters
@@ -69,6 +65,14 @@ public class UpdatePetRequest {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public String getBreed() {
+        return breed;
+    }
+
+    public void setBreed(String breed) {
+        this.breed = breed;
     }
 
     public Boolean getLost() {

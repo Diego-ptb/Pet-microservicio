@@ -32,8 +32,9 @@ public class PetService {
         pet.setAge(request.getAge());
         pet.setDescription(request.getDescription());
         pet.setImageUrl(request.getImageUrl());
+        pet.setBreed(request.getBreed());
         pet.setOwnerId(ownerId);
-        pet.setLost(request.getLost() != null ? request.getLost() : true);
+        pet.setLost(request.getLost() != null ? request.getLost() : false);
         pet.setLatitude(request.getLatitude());
         pet.setLongitude(request.getLongitude());
 
@@ -48,20 +49,20 @@ public class PetService {
     }
 
     public List<PetResponse> getPetsByOwner(UUID ownerId) {
-        List<Pet> pets = petRepository.findByOwnerId(ownerId);
-        return pets.stream()
-                .map(pet -> new PetResponse(pet.getId(), pet.getName(), pet.getType(), pet.getAge(),
-                        pet.getDescription(), pet.getOwnerId(), pet.getImageUrl(), pet.isLost(),
-                        pet.getLatitude(), pet.getLongitude()))
+        return petRepository.findByOwnerId(ownerId).stream()
+                .map(this::toResponse)
                 .collect(Collectors.toList());
     }
 
     public List<PetResponse> getLostPets() {
-        List<Pet> pets = petRepository.findByLost(true);
-        return pets.stream()
-                .map(pet -> new PetResponse(pet.getId(), pet.getName(), pet.getType(), pet.getAge(),
-                        pet.getDescription(), pet.getOwnerId(), pet.getImageUrl(), pet.isLost(),
-                        pet.getLatitude(), pet.getLongitude()))
+        return petRepository.findByLost(true).stream()
+                .map(this::toResponse)
+                .collect(Collectors.toList());
+    }
+
+    public List<PetResponse> getAdoptablePets() {
+        return petRepository.findByLost(false).stream()
+                .map(this::toResponse)
                 .collect(Collectors.toList());
     }
 
@@ -81,6 +82,8 @@ public class PetService {
             pet.setDescription(request.getDescription());
         if (request.getImageUrl() != null)
             pet.setImageUrl(request.getImageUrl());
+        if (request.getBreed() != null)
+            pet.setBreed(request.getBreed());
         if (request.getLost() != null)
             pet.setLost(request.getLost());
         if (request.getLatitude() != null)
@@ -117,9 +120,10 @@ public class PetService {
     public PetResponse getPetById(UUID id) {
         Pet pet = petRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Pet not found"));
-        if (!pet.isLost()) {
-            throw new RuntimeException("Pet not found or not lost");
-        }
+        return toResponse(pet);
+    }
+
+    private PetResponse toResponse(Pet pet) {
         return new PetResponse(
                 pet.getId(),
                 pet.getName(),
@@ -128,6 +132,7 @@ public class PetService {
                 pet.getDescription(),
                 pet.getOwnerId(),
                 pet.getImageUrl(),
+                pet.getBreed(),
                 pet.isLost(),
                 pet.getLatitude(),
                 pet.getLongitude());
