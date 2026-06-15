@@ -81,7 +81,7 @@ class PetControllerTest {
 
     private PetResponse buildPetResponse() {
         return new PetResponse(PET_ID, "Buddy", PetType.DOG, 3, "A friendly dog",
-                OWNER_UUID, null, true);
+                OWNER_UUID, null, null, true, null, null);
     }
 
     // --- POST /pets ---

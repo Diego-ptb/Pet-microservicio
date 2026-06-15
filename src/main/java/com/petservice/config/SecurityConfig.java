@@ -26,6 +26,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authz -> authz
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/pets/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/publications/active").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/publications/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/publications/{id}").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

@@ -120,6 +120,9 @@ public class PetService {
     public PetResponse getPetById(UUID id) {
         Pet pet = petRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Pet not found"));
+        if (!pet.isLost()) {
+            throw new RuntimeException("Pet not found or not lost");
+        }
         return toResponse(pet);
     }
 
